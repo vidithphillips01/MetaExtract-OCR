@@ -1,37 +1,46 @@
-MRI Report OCR and Biomarker Analysis
+# MRI Report OCR and Biomarker Analysis
 
-This repository contains an end-to-end pipeline for automated extraction and analysis of brain volumetric biomarkers from MRI report images.
+This repository provides an end-to-end pipeline for automated extraction and analysis of brain volumetric biomarkers from MRI report images.
+
+## Overview
 
 The workflow includes:
 
-OCR-based table detection and structured data extraction (EasyOCR with Tesseract refinement)
+- OCR-based table detection and structured data extraction (EasyOCR with Tesseract refinement)  
+- Automated parsing of biomarker values, Z-scores (standard deviations), and reference ranges  
+- Metadata extraction (study date, age, sex)  
+- Batch processing of report folders  
+- Cohort-level aggregation and longitudinal scan handling  
+- Stratified statistical analysis by age group and sex  
+- Z-score profiling and publication-quality visualizations  
 
-Automated parsing of biomarker values, Z-scores (SD), and reference ranges
+## Extracted Biomarkers
 
-Metadata extraction (study date, age, sex)
+The following metrics are automatically parsed from MRI reports:
 
-Batch processing of report folders
+- **BPF** — Brain Parenchymal Fraction (%)  
+- **MyCPF** — Myelin Correlated Fraction (%)  
+- **MyC** — Myelin Correlated Volume (ml)  
+- **CSF** — Cerebrospinal Fluid Volume (ml)  
+- **BPV** — Brain Parenchymal Volume (ml)  
+- **ICV** — Intracranial Volume (ml)  
 
-Cohort-level aggregation and longitudinal scan handling
+For each biomarker, the pipeline extracts:
 
-Stratified statistical analysis by age group and sex
+- Measured value  
+- Z-score (SD from reference mean)  
+- Reference range  
 
-Z-score profiling and publication-quality visualizations
+## Outputs
 
-Extracted biomarkers include:
+The pipeline generates:
 
-Brain Parenchymal Fraction (BPF)
+- A structured, aggregated CSV dataset for all processed reports  
+- Cohort-level summaries  
+- Age- and sex-stratified analyses  
+- Z-score heatmaps and distribution plots  
+- Comparative visualizations suitable for research reporting  
 
-Myelin Correlated Fraction (MyCPF)
+## Intended Use
 
-Myelin Correlated Volume (MyC)
-
-Cerebrospinal Fluid (CSF)
-
-Brain Parenchymal Volume (BPV)
-
-Intracranial Volume (ICV)
-
-The pipeline outputs a structured CSV dataset and generates cohort summaries, stratified comparisons, and Z-score visualizations suitable for research and exploratory analysis.
-
-This project is intended for neuroimaging research and imaging informatics applications.
+This project is designed for neuroimaging research, cohort biomarker stratification, and imaging informatics applications. It is not intended for direct clinical decision-making without independent validation.
